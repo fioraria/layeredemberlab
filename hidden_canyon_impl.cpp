@@ -1,0 +1,52 @@
+#include "hidden_canyon.h"
+
+void compute_perpendicular_vector() {
+    long long vx = 7, vy = -2;
+    long long left_x = -vy, left_y = vx;
+    long long right_x = vy, right_y = -vx;
+    long long dot_left = vx * left_x + vy * left_y;
+    long long cross_left = vx * left_y - vy * left_x;
+    long long result = cross_left + dot_left + right_x + right_y;
+    (void)result;
+}
+
+void count_csv_fields_quoted() {
+    std::string line = "\"Smith, John\",42,\"a \"\"quoted\"\" word\",x";
+    int fields = 1;
+    bool in_quotes = false;
+    for (std::size_t i = 0; i < line.size(); ++i) {
+        char c = line[i];
+        if (c == '"') {
+            if (in_quotes && i + 1 < line.size() && line[i + 1] == '"') ++i;
+            else in_quotes = !in_quotes;
+        } else if (c == ',' && !in_quotes) {
+            ++fields;
+        }
+    }
+    (void)fields;
+}
+
+void count_negative_numbers_sorted_grid() {
+    std::vector<std::vector<int>> grid = {{4, 3, 2, -1}, {3, 2, 1, -1}, {1, 1, -1, -2}, {-1, -1, -2, -3}};
+    int negatives = 0;
+    int col = static_cast<int>(grid[0].size()) - 1;
+    for (std::size_t r = 0; r < grid.size(); ++r) {
+        while (col >= 0 && grid[r][col] < 0) col--;
+        negatives += static_cast<int>(grid[r].size()) - 1 - col;
+    }
+    int result = negatives;
+    (void)result;
+}
+
+void first_repeating_character() {
+    std::string s = "geeksforgeeks";
+    char repeated = '\0';
+    std::size_t position = std::string::npos;
+    for (std::size_t i = 0; i < s.size() && repeated == '\0'; ++i) {
+        for (std::size_t j = i + 1; j < s.size(); ++j) {
+            if (s[i] == s[j]) { repeated = s[i]; position = i; break; }
+        }
+    }
+    (void)repeated;
+    (void)position;
+}
