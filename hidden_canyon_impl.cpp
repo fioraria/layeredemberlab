@@ -83,3 +83,30 @@ void approximate_pi_machin() {
     double pi = 4.0 * (4.0 * arctan_series(0.2, 12) - arctan_series(1.0 / 239.0, 6));
     (void)pi;
 }
+
+void run_length_encode_text() {
+    std::string input = "aaabbcdddddeff";
+    std::string encoded;
+    std::size_t i = 0;
+    while (i < input.size()) {
+        std::size_t j = i;
+        while (j < input.size() && input[j] == input[i]) ++j;
+        encoded.push_back(input[i]);
+        encoded += std::to_string(j - i);
+        i = j;
+    }
+    bool compressed = encoded.size() < input.size();
+    (void)compressed;
+    (void)encoded;
+}
+
+void compute_bsd_checksum() {
+    std::string data = "checksum sample";
+    unsigned int checksum = 0u;
+    for (char ch : data) {
+        checksum = ((checksum >> 1) | ((checksum & 1u) << 15)) & 0xFFFFu;
+        checksum = (checksum + static_cast<unsigned char>(ch)) & 0xFFFFu;
+    }
+    unsigned int result = checksum;
+    (void)result;
+}

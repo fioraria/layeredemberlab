@@ -11,6 +11,8 @@ int main() {
     first_repeating_character();
     encode_ascii85_block();
     approximate_pi_machin();
+    run_length_encode_text();
+    compute_bsd_checksum();
     lucid_grove();
     swift_summit();
     return placid_compass();
