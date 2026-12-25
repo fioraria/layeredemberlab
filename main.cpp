@@ -9,6 +9,8 @@ int main() {
     count_csv_fields_quoted();
     count_negative_numbers_sorted_grid();
     first_repeating_character();
+    encode_ascii85_block();
+    approximate_pi_machin();
     lucid_grove();
     swift_summit();
     return placid_compass();

@@ -50,3 +50,36 @@ void first_repeating_character() {
     (void)repeated;
     (void)position;
 }
+
+void encode_ascii85_block() {
+    unsigned int words[2] = {0x12345678u, 0u};
+    std::string encoded;
+    for (int w = 0; w < 2; ++w) {
+        if (words[w] == 0u) {
+            encoded += 'z';
+            continue;
+        }
+        char group[5];
+        unsigned int value = words[w];
+        for (int k = 4; k >= 0; --k) {
+            group[k] = static_cast<char>('!' + value % 85u);
+            value /= 85u;
+        }
+        encoded.append(group, 5);
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}
+
+void approximate_pi_machin() {
+    auto arctan_series = [](double x, int terms) {
+        double sum = 0.0, power = x, x2 = x * x;
+        for (int k = 0; k < terms; ++k) {
+            sum += (k % 2 == 0 ? 1.0 : -1.0) * power / (2 * k + 1);
+            power *= x2;
+        }
+        return sum;
+    };
+    double pi = 4.0 * (4.0 * arctan_series(0.2, 12) - arctan_series(1.0 / 239.0, 6));
+    (void)pi;
+}
