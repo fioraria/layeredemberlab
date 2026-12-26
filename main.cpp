@@ -9,7 +9,6 @@ int main() {
     count_csv_fields_quoted();
     count_negative_numbers_sorted_grid();
     first_repeating_character();
-    encode_ascii85_block();
     approximate_pi_machin();
     run_length_encode_text();
     compute_bsd_checksum();
